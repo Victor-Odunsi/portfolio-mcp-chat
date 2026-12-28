@@ -28,8 +28,8 @@ function portfolioServer({ about, projects }: Portfolio): McpServer {
   const server = new McpServer({ name: 'portfolio', version: '0.1.0' });
   server.registerTool('list_projects', {
     title: 'List projects',
-    description: 'List every published project with its id, title, status, short summary and stack, and the site '
-      + 'owner\'s public introduction. "about" is null when no introduction is published.',
+    description: 'List every published project with its id, title, status, short summary and stack, and '
+      + 'Victor\'s public introduction. "about" is null when no introduction is published.',
     inputSchema: z.strictObject({}),
     annotations: READ_ONLY,
   }, async () => reply({ about, projects: projects.slice(0, MAX_LISTED).map(brief) }));

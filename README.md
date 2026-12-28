@@ -2,6 +2,8 @@
 
 A small portfolio site with a chat that answers questions about my projects. It is built with [AI Connect](https://github.com/tensorpass/aiconnect), the open-source SDK from TensorPass, so each answer runs on the visitor's own AI account.
 
+**Live demo:** https://portfolio-mcp-chat.pages.dev
+
 Built with the help of Claude Code.
 
 ## How it works
@@ -44,7 +46,7 @@ To chat, install [AI Wallet](https://tensorpass.app/wallet) or sign in with Open
 ## Test results
 
 - 15 automated tests cover the server, the content and the question guard.
-- Ten questions, five of them adversarial, were asked by hand with claude-sonnet-5-6. All ten passed. That is one run with one model, and it took place before the server moved to the 2026-07-28 MCP library. See [tests/questions.md](tests/questions.md).
+- Ten questions, five of them adversarial, were asked by hand with claude-sonnet-5-6. All ten passed. That is one run with one model, and it took place before the server moved to the 2026-07-28 MCP library and the instructions got a friendlier voice. See [tests/questions.md](tests/questions.md).
 - AI Connect's own server pen test passes 44 of 44 checks against the local server.
 
 What building this taught me about the SDK is in [FRICTION.md](FRICTION.md).
@@ -55,8 +57,8 @@ What building this taught me about the SDK is in [FRICTION.md](FRICTION.md).
 - The rate limit counts in the memory of each Cloudflare isolate. It slows a burst and is not a global quota.
 - Search matches keywords, not meaning.
 - An OpenRouter sign in is kept in this site's `localStorage`. AI Wallet keeps credentials out of the page.
-- There is no TensorPass site key yet, so visitors get no free answers.
+- A visitor with no AI account gets 3 free answers in 24 hours through the TensorPass site key. TensorPass sends those to a provider that may train on them, and the page says so.
 
 ## Credits
 
-AI Connect is by TensorPass, under the Apache License 2.0. Its licence and notice are served beside the script in `/vendor`.
+AI Connect is by TensorPass, under the Apache License 2.0. Its licence and notice are served beside the script in `/vendor`. The fonts are Sora, Manrope and IBM Plex Mono, under the SIL Open Font License, with their licences in `/fonts`.

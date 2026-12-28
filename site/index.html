@@ -1,35 +1,54 @@
 <!doctype html>
-<html lang="en" data-aic-theme="auto">
+<html lang="en" data-aic-theme="dark">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Ask questions about Victor's projects. Answers come from published write-ups.">
+    <meta name="theme-color" content="#07070C">
     <title>Ask about Victor's work</title>
-    <link rel="icon" href="data:,">
-    <script src="/vendor/aiconnect-elements.js" data-sign-in-callback="/callback"{{KEY}} defer></script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/styles.css">
+    <script src="/vendor/aiconnect-elements.js" data-sign-in-callback="/callback"{{KEY}} defer></script>
+    <script src="/background.js" defer></script>
   </head>
   <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div id="glow" aria-hidden="true"></div>
     {{NOTICE}}
-    <main>
-      <header>
-        <h1>Ask about Victor's work</h1>
-        {{ABOUT}}
+    <div class="shell">
+      <header class="rail">
+        <div>
+          <img class="portrait" src="/avatar.jpg" alt="Victor Odunsi" width="80" height="80">
+          <p class="eyebrow">Victor Odunsi</p>
+          <h1 class="name">Ask about<br>my work</h1>
+          {{ABOUT}}
+        </div>
+        <p class="rail-links">
+          <a href="https://victor-odunsi.pages.dev/">Portfolio</a>
+          <a href="https://github.com/Victor-Odunsi/portfolio-mcp-chat">Source code</a>
+        </p>
       </header>
-      <section class="chat" aria-label="Chat">
-        <aiconnect-chat variant="inline" mcp="/api/mcp" heading="Ask about my work" credit
-          intro="What would you like to know?" placeholder="Ask about a project"
-          system="{{SYSTEM}}"
-          guards="{{GUARDS}}"
-          suggestions='["Which projects are published here?", "What technologies do they use?", "What is still in progress?"]'
-          tool-labels='{"list_projects": "Listing the projects", "get_project": "Reading a project", "search_projects": "Searching the projects"}'></aiconnect-chat>
-        <p class="note">The chat runs on your own AI account and can only read the write-ups on this site. {{PRIVACY}}It can still
-          make mistakes, so check anything important against the projects below.</p>
-      </section>
-      <h2>Projects</h2>
-      <section class="cards">
+      <main id="content">
+        <section class="section" aria-labelledby="chat-h">
+          <div class="section-head"><span class="index">01</span><h2 id="chat-h">Chat</h2></div>
+          <aiconnect-chat variant="inline" mcp="/api/mcp" heading="Ask about my work" credit
+            intro="What would you like to know?" placeholder="Ask about a project"
+            system="{{SYSTEM}}"
+            guards="{{GUARDS}}"
+            suggestions='["Which projects are published here?", "What technologies do they use?", "What is still in progress?"]'
+            tool-labels='{"list_projects": "Listing the projects", "get_project": "Reading a project", "search_projects": "Searching the projects"}'></aiconnect-chat>
+          <p class="note">{{ACCOUNT}} The chat can only read the write-ups on this site. It can still
+            make mistakes, so check anything important against the projects below.</p>
+        </section>
+        <section class="section" aria-labelledby="projects-h">
+          <div class="section-head"><span class="index">02</span><h2 id="projects-h">Projects</h2></div>
+          <div class="projects">
       {{CARDS}}
-      </section>
-    </main>
+          </div>
+        </section>
+      </main>
+    </div>
   </body>
 </html>

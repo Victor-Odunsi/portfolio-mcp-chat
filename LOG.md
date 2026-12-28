@@ -41,3 +41,8 @@
 - Renamed the project to portfolio-mcp-chat and added optional support for a TensorPass site key.
 - Pushed the first commit to GitHub. A clean clone installs, builds for release and passes all 15 tests.
 - Reproduced a gap in the README's Content Security Policy section and drafted an issue for it.
+- Victor created the Cloudflare Pages project and deployed with `wrangler pages deploy`. Checked the live page, its headers, the MCP tools, the refusals (403, 405, 413, 400 for batches) and the rate limit, which let 110 of 150 quick requests through.
+- Added the TensorPass site key and the privacy note about free answers. AI Connect refuses free answers to automated browsers, so a person has to test them.
+- Restyled the page after victor-odunsi.pages.dev, with self-hosted fonts.
+- Victor confirmed that free answers work locally, in the new design. The chat said "the site owner", because neither the instructions nor the content held a name. Both now name Victor and the instructions set a friendlier tone. The ten questions were not run again after this change.
+- Pushed and deployed the new design, the site key and the friendlier instructions, approved by Victor. Added a link to the chat on the portfolio.

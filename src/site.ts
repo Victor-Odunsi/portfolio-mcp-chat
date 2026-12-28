@@ -2,4 +2,4 @@
 // With a key, a visitor with no AI account gets a few free answers, which TensorPass sends to a provider that may train
 // on them. Empty means no key, and the chat then needs AI Wallet or OpenRouter.
 
-export const SITE_KEY: string = '';
+export const SITE_KEY: string = 'tpk_Ym6hS1HKoN4dXHxie4QQc-tH';

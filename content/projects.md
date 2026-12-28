@@ -8,7 +8,7 @@
 
 # About
 
-I'm a backend and AI/ML engineer. I build the systems that LLM applications run on (APIs, queues, auth, databases), and I take machine learning models through to production. I trained as a medical laboratory scientist, so I care about rigour and about a system still working once real traffic reaches it.
+I'm Victor Odunsi, a backend and AI/ML engineer. I build the systems that LLM applications run on (APIs, queues, auth, databases), and I take machine learning models through to production. I trained as a medical laboratory scientist, so I care about rigour and about a system still working once real traffic reaches it.
 
 # Project: pidgin-sentiment-llm
 

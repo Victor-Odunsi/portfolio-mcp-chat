@@ -20,6 +20,9 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@fontsource-variable/manrope": "6.0.0",
+    "@fontsource-variable/sora": "6.0.1",
+    "@fontsource/ibm-plex-mono": "6.0.1",
     "@tensorpass/aiconnect": "0.1.27",
     "@tensorpass/aiconnect-elements": "0.1.27",
     "@types/node": "26.6.12",

@@ -42,15 +42,15 @@ if (listed > MAX_RESULT_CHARS || portfolio.projects.length > MAX_LISTED) {
 const escape = (text: string) => text.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 const list = (values: string[]) => values.map((value) => `<li>${escape(value)}</li>`).join('');
 const card = (project: Project) => `<article class="card" id="${project.id}">
-        <p class="status">${escape(project.status)}</p>
         <h3>${escape(project.title)}</h3>
+        <p class="status">${escape(project.status)}</p>
         <p>${escape(project.summary)}</p>
         <ul class="stack" aria-label="Stack">${list(project.stack)}</ul>
-        ${project.links.map(({ label, url }) => `<a href="${escape(url)}">${escape(label)}</a>`).join(' ')}
+        ${project.links.length ? `<p class="links">${project.links.map(({ label, url }) => `<a href="${escape(url)}">${escape(label)}</a>`).join(' ')}</p>` : ''}
       </article>`;
 const blank = (id: string) => `<article class="card blank" id="${id}">
-        <p class="status">not published</p>
         <h3>Write-up to come</h3>
+        <p class="status">not published</p>
         <p>The chat does not know about this project yet.</p>
       </article>`;
 
@@ -63,8 +63,9 @@ const values: Record<string, string> = {
   ABOUT: portfolio.about ? `<p class="intro">${escape(portfolio.about)}</p>` : '',
   CARDS: [...portfolio.projects.map(card), ...portfolio.unfinished.map(blank)].join('\n      '),
   KEY: SITE_KEY ? ` data-site-key="${SITE_KEY}"` : '',
-  PRIVACY: SITE_KEY
-    ? 'Free answers go through TensorPass to an AI provider that may train on them, so share nothing private. ' : '',
+  ACCOUNT: SITE_KEY
+    ? 'The chat runs on your own AI account, or on a few free answers. Free answers go through TensorPass to an AI provider that may train on them, so share nothing private.'
+    : 'The chat runs on your own AI account.',
   SYSTEM: escape(instructions),
   GUARDS: escape(JSON.stringify(guards)),
 };
@@ -87,6 +88,13 @@ const headers = `/*
   Referrer-Policy: strict-origin-when-cross-origin
 `;
 
+// Served from this site, so the page asks no font service for anything. All three are under the SIL Open Font License.
+const FONTS: Record<string, [string, string]> = {
+  sora: ['@fontsource-variable/sora', 'sora-latin-wght-normal.woff2'],
+  manrope: ['@fontsource-variable/manrope', 'manrope-latin-wght-normal.woff2'],
+  'plex-mono': ['@fontsource/ibm-plex-mono', 'ibm-plex-mono-latin-400-normal.woff2'],
+};
+
 const dist = new URL('dist/', root);
 const generated = new URL('src/generated/', root);
 await rm(dist, { recursive: true, force: true });
@@ -97,9 +105,13 @@ await Promise.all([
   writeFile(new URL('index.html', dist), page),
   writeFile(new URL('_headers', dist), headers),
   writeFile(new URL('portfolio.json', generated), JSON.stringify(portfolio)),
-  ...['styles.css', 'callback.html'].map((name) => cp(new URL(`site/${name}`, root), new URL(name, dist))),
+  ...['styles.css', 'background.js', 'avatar.jpg', 'favicon.svg', 'callback.html'].map((name) => cp(new URL(`site/${name}`, root), new URL(name, dist))),
   ...['aiconnect-elements.js', 'aiconnect-callback.js'].map((name) => (
     cp(new URL(`dist/${name}`, packaged), new URL(`vendor/${name}`, dist)))),
+  ...Object.entries(FONTS).flatMap(([name, [folder, file]]) => [
+    cp(new URL(`node_modules/${folder}/files/${file}`, root), new URL(`fonts/${name}.woff2`, dist)),
+    cp(new URL(`node_modules/${folder}/LICENSE`, root), new URL(`fonts/${name}-LICENSE.txt`, dist)),
+  ]),
   ...['LICENSE', 'NOTICE'].map((name) => cp(new URL(name, packaged), new URL(`vendor/${name}.txt`, dist))),
 ]);
 console.log(`Built ${portfolio.projects.length} project(s) from ${source}`);
