@@ -49,3 +49,9 @@ Environment: macOS (Darwin 25.6.0), Node.js 26.12.1, npm 11.20.0. AI Connect mai
 ## Duplicate check, 2026-12-28
 
 - Item 5 is close to open issue 1523 and pull request 1810, which cover the empty list of a typed Python tool.
+
+## 7. The README's Content Security Policy section leaves out styles and images (observed, picked for the report)
+
+- With the sources the README names over `default-src 'self'`, AI Connect 0.1.28 shows the chat with no styles and no provider logos. Chrome 159 logs 5 errors, 2 for styles and 3 for `data:` images.
+- Adding `style-src 'self' 'unsafe-inline'` and `img-src 'self' data:` removes all 5.
+- Related: closed issue 645 asked for a code change to the styles. No report of the missing README text was found.

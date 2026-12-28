@@ -39,3 +39,5 @@
 ## 2026-12-28, deployment
 
 - Renamed the project to portfolio-mcp-chat and added optional support for a TensorPass site key.
+- Pushed the first commit to GitHub. A clean clone installs, builds for release and passes all 15 tests.
+- Reproduced a gap in the README's Content Security Policy section and drafted an issue for it.
