@@ -1,0 +1,8 @@
+node_modules/
+dist/
+src/generated/
+.wrangler/
+.env*
+.dev.vars
+.cursor/
+.DS_Store

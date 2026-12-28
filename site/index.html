@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-aic-theme="auto">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ask questions about Victor's projects. Answers come from published write-ups.">
+    <title>Ask about Victor's work</title>
+    <link rel="icon" href="data:,">
+    <script src="/vendor/aiconnect-elements.js" data-sign-in-callback="/callback"{{KEY}} defer></script>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    {{NOTICE}}
+    <main>
+      <header>
+        <h1>Ask about Victor's work</h1>
+        {{ABOUT}}
+      </header>
+      <section class="chat" aria-label="Chat">
+        <aiconnect-chat variant="inline" mcp="/api/mcp" heading="Ask about my work" credit
+          intro="What would you like to know?" placeholder="Ask about a project"
+          system="{{SYSTEM}}"
+          guards="{{GUARDS}}"
+          suggestions='["Which projects are published here?", "What technologies do they use?", "What is still in progress?"]'
+          tool-labels='{"list_projects": "Listing the projects", "get_project": "Reading a project", "search_projects": "Searching the projects"}'></aiconnect-chat>
+        <p class="note">The chat runs on your own AI account and can only read the write-ups on this site. {{PRIVACY}}It can still
+          make mistakes, so check anything important against the projects below.</p>
+      </section>
+      <h2>Projects</h2>
+      <section class="cards">
+      {{CARDS}}
+      </section>
+    </main>
+  </body>
+</html>
